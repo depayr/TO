@@ -283,6 +283,13 @@
   border-block-start: var(--btn-border-width) dashed var(--line);
 }
 .to-limits .to-edit-field { inline-size: 100%; max-inline-size: 100%; }
+/* Поле «Предельное значение перепробега» — не на всю ширину, а до конца второй
+   колонки (правый край второго инпута городов): 2/7 ширины ряда минус внутренний
+   отступ и обводка поля, чтобы правые края совпали. */
+.to-limits__limit .to-edit-field {
+  inline-size: calc(200% / 7 - var(--space-1) - var(--btn-border-width));
+  max-inline-size: 100%;
+}
 /* Режим редактирования: лейбл переносится внутрь поля (floating label ДС Input),
    поэтому колонки делаем чуть плотнее — названия городов должны влезать целиком. */
 .to-limits--editing .to-limits-stat { padding-inline: var(--space-1); }
