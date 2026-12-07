@@ -1,0 +1,122 @@
+/* =====================================================================
+   Citymobil Sans — реальный шрифт из макета (загружен вручную).
+   Файлы: assets/fonts/citymobil/*.woff2
+   Особенность семейства: это НЕ «весовое», а ШИРИННОЕ семейство.
+   Варианты ширины = отдельные family: Condensed / Narrow / Normal /
+   Wide / Extended. Вес у всех один — Regular (400) + Italic.
+   ===================================================================== */
+
+@font-face {
+  font-family: 'Citymobil Sans Condensed';
+  src: url('citymobil/Citymobil_Sans_Condensed-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Citymobil Sans Condensed';
+  src: url('citymobil/Citymobil_Sans_Condensed-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+@font-face {
+  font-family: 'Citymobil Sans Narrow';
+  src: url('citymobil/Citymobil_Sans_Narrow-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Citymobil Sans Narrow';
+  src: url('citymobil/Citymobil_Sans_Narrow-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+@font-face {
+  font-family: 'Citymobil Sans Normal';
+  src: url('citymobil/Citymobil_Sans_Normal-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Citymobil Sans Normal';
+  src: url('citymobil/Citymobil_Sans_Normal-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+/* оптический вариант "Normal 14" (для мелкого кегля) */
+@font-face {
+  font-family: 'Citymobil Sans Normal 14';
+  src: url('citymobil/Citymobil_Sans_Normal_14-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+@font-face {
+  font-family: 'Citymobil Sans Wide';
+  src: url('citymobil/Citymobil_Sans_Wide-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Citymobil Sans Wide';
+  src: url('citymobil/Citymobil_Sans_Wide-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+@font-face {
+  font-family: 'Citymobil Sans Extended';
+  src: url('citymobil/Citymobil_Sans_Extended-Regular.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Citymobil Sans Extended';
+  src: url('citymobil/Citymobil_Sans_Extended-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Citymobil Sans Extended 14';
+  src: url('citymobil/Citymobil_Sans_Extended_14-Italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+/* Переменный шрифт (оси: wdth 1..1000, ital 0..18, веса нет).
+   Оставлен на случай тонкой подгонки ширины. Обычно не нужен. */
+@font-face {
+  font-family: 'Citymobil Sans VF';
+  src: url('citymobil/CitymobilSans-VF.woff2') format('woff2-variations');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+/* =====================================================================
+   Graphik LC (файлы type.today: Graphik LC TT) — весовое семейство:
+   Regular (400) + Semibold (600). Имя семейства = как в Figma-токенах
+   («Graphik LC»). Именно оно даёт реальный полужирный.
+   ===================================================================== */
+@font-face {
+  font-family: 'Graphik LC';
+  src: url('graphik/Graphik-Regular-Web.woff2') format('woff2'),
+       url('graphik/Graphik-Regular-Web.woff') format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Graphik LC';
+  src: url('graphik/Graphik-Semibold-Web.woff2') format('woff2'),
+       url('graphik/Graphik-Semibold-Web.woff') format('woff');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+/* Алиас на случай обращения по имени type.today */
+@font-face {
+  font-family: 'Graphik LC TT';
+  src: url('graphik/Graphik-Regular-Web.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Graphik LC TT';
+  src: url('graphik/Graphik-Semibold-Web.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* По токенам Figma:
+     title-*  → Citymobil Sans VF (только 400)
+     subtitle/body/caption → Graphik LC (400 / 600)                       */
+  --font-main: "Graphik LC";
+  --font-display-vf: "Citymobil Sans VF";
+  /* Заголовки = Citymobil Sans. Ширину (Normal/Condensed/…) см. в токенах
+     не указано — по умолчанию Normal; меняется одной строкой. */
+  --font-display: "Citymobil Sans Normal";
+}

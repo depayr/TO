@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Правила ТО · Каталог · FMS</title>
+  <!-- Дизайн-система: шрифты → токены → компоненты -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/tokens/tokens.css">
+  <link rel="stylesheet" href="assets/components/components.css">
+  <link rel="stylesheet" href="assets/rules-to.css">
+  <!-- side-menu.js рендерит боковое меню; остальную логику (фильтр, таблица,
+       пагинация, редактирование) ведёт rules-to.js.
+       select.js сюда не подключаем: у Side Menu кнопки тоже помечены
+       data-select, и общий селектор [data-select] в компоненте конфликтует. -->
+  <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <script src="assets/rules-to.js" defer></script>
+</head>
+<body class="to-page">
+  <div class="to-layout">
+
+    <!-- Side Menu FMS (компонент дизайн-системы) -->
+    <div class="side-menu" data-menu="fms" data-user="Севрюков (дизайнер продукта) Д.И."
+         aria-label="Навигация FMS"></div>
+
+    <main class="to-main" aria-labelledby="to-title">
+
+      <!-- Карточка-шапка: заголовок раздела и переключатель каталога -->
+      <section class="to-card to-card--head">
+        <header class="to-head">
+          <h1 class="title-l" id="to-title">Каталог</h1>
+          <div class="group-button" role="group" aria-label="Разделы каталога">
+            <button type="button" class="group-button__item" aria-pressed="false">Модели</button>
+            <button type="button" class="group-button__item" aria-pressed="false">Промо-оклейка</button>
+            <button type="button" class="group-button__item" aria-pressed="true" aria-current="page">Правила ТО</button>
+          </div>
+        </header>
+      </section>
+
+      <!-- Блок 1 · Кол-во задач на ТО:
+           максимальное кол-во задач «перегон на ТО» по городам.
+           По умолчанию — только чтение (значения текстом), редактирование — по карандашу. -->
+      <section class="to-card to-limits" id="to-limits" aria-labelledby="to-limits-title"></section>
+
+      <!-- Блок 2 · Настройка интервалов на каждую модель:
+           фильтр по модели, таблица регламентов ТО и пагинация. -->
+      <section class="to-card to-card--intervals" aria-labelledby="to-intervals-title">
+
+        <header class="to-block-head">
+          <h2 class="title-m to-block-title" id="to-intervals-title">Настройка интервалов ТО по моделям</h2>
+        </header>
+
+        <form class="to-filters" id="to-filters" role="search" aria-label="Фильтр по модели авто">
+          <div class="select select--s" data-to-select id="to-model-filter">
+            <button class="select__control" type="button" aria-haspopup="listbox"
+                    aria-controls="to-model-menu" aria-expanded="false">
+              <span class="select__placeholder">Модель авто</span>
+              <span class="select__value"></span>
+              <span class="select__icons">
+                <span class="select__icon select__icon--chevron" aria-hidden="true"></span>
+              </span>
+            </button>
+            <div class="select__menu dropdown" id="to-model-menu" role="listbox"
+                 aria-label="Модель авто" hidden></div>
+          </div>
+          <button class="btn btn-secondary btn-s" type="reset" id="to-reset" disabled>Сбросить</button>
+        </form>
+
+        <div class="to-table-scroll">
+          <table class="to-table" aria-labelledby="to-intervals-title">
+            <thead>
+              <tr>
+                <th scope="col">Модель авто</th>
+                <th scope="col">Интервал по пробегу, км</th>
+                <th scope="col">За сколько км выставить задачу</th>
+                <th scope="col">Интервал по времени, дни</th>
+                <th scope="col" class="to-cell--actions"><span class="to-sr">Действия</span></th>
+              </tr>
+            </thead>
+            <tbody id="to-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="to-empty" id="to-empty" hidden>
+          <p class="body-regular to-muted">По выбранной модели правил ТО нет.</p>
+          <button class="btn btn-secondary btn-s" type="reset" form="to-filters">Сбросить фильтр</button>
+        </div>
+
+        <footer class="pagination to-pagination">
+          <nav class="pagination__pages" id="to-pages" aria-label="Страницы"></nav>
+          <div class="pagination__sizes" id="to-sizes" role="group" aria-label="Строк на странице">
+            <button type="button" class="pagination__cell" data-size="10" aria-pressed="true">10</button>
+            <button type="button" class="pagination__cell" data-size="25" aria-pressed="false">25</button>
+            <button type="button" class="pagination__cell" data-size="50" aria-pressed="false">50</button>
+            <button type="button" class="pagination__cell" data-size="100" aria-pressed="false">100</button>
+          </div>
+        </footer>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast (компонент ДС): уведомление о результате сохранения -->
+  <div class="to-toast-region" id="to-toast-region" aria-live="polite"></div>
+</body>
+</html>

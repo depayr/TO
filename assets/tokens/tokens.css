@@ -1,0 +1,933 @@
+/* =====================================================================
+   ТОКЕНЫ · ⚠️ ВРЕМЕННО (кроме шрифтов) · для информации
+   Все токены в этом файле — предварительные. Финальны ТОЛЬКО шрифты
+   (см. assets/fonts/ — Citymobil Sans, Graphik LC).
+   Остальное (типографика, цвета, отступы, радиусы, тени) будет заменено
+   реальным экспортом из Figma. План — TOKENS_TODO.md.
+
+   Типографика из Figma-токенов (Primitives + Semantic):
+   primitives.tokens.json, semantic.tokens.json.
+   Семейства: title-* → Citymobil Sans VF · остальное → Graphik LC.
+   ===================================================================== */
+
+:root {
+  /* Widgets · Web UI Library, section 15275:4366 */
+  --widget-icon-box: 27px;
+  --widget-icon-radius: 12px;
+  --widget-detail-gap: 2px;
+  --widget-separator-width: 1px;
+  --widget-compact-value-line: 24px;
+  --widget-example-width: 507px;
+  --widget-compact-width: 270px;
+  --widget-row-width: 1144px;
+  --widget-row-wide: 1304px;
+  --widget-status-width: 507px;
+  --widget-events-width: 138px;
+  --widget-queue-width: 466px;
+  --widget-debt-width: 286px;
+  --widget-queue-settings-width: 360px;
+  --widget-compact-long-width: 287px;
+  --widget-compact-other-width: 269.6667px;
+  --widget-details-height: 44px;
+  --widget-queue-details-height: 40px;
+  --widget-standard-height: 115px;
+  --chat-width: 690px;
+  --chat-pad-y: 10px;
+  --chat-min-height: 76px;
+  --chat-chip-radius: 6px;
+  --chat-chip-pad: 10px;
+  --chat-disabled-chip: #F0F1F5;
+  --chat-border-width: 1px;
+  --chat-focus-width: 2px;
+  --chat-icon-size: 20px;
+  --chat-icon-small: 16px;
+}
+
+/* TimeSelect · Web UI Library, node 8168:4870 */
+:root {
+  --time-select-width: 100px;
+  --time-select-width-l: 112px;
+  --time-select-popup-width: 134px;
+  --time-select-popup-height: 220px;
+  --time-select-popup-radius: 6px;
+  --time-select-popup-cell-height: 40px;
+  --time-select-popup-shadow: 0 0 3px rgba(203,205,211,.5), 1px 12px 16px rgba(12,12,12,.1);
+}
+
+:root {
+  /* --- Примитивы --- */
+  --fs-9: 9px;
+  --fs-12: 12px; --fs-13: 13px; --fs-15: 15px;
+  --fs-18: 18px; --fs-24: 24px; --fs-28: 28px;
+
+  --lh-16: 16px; --lh-18: 18px; --lh-22: 22px;
+  --lh-28: 28px; --lh-36: 36px; --lh-40: 40px;
+
+  --fw-regular: 400; --fw-semibold: 600;
+
+  /* --- Семантика --- */
+  --title-xl-size: var(--fs-28); --title-xl-lh: var(--lh-40);
+  --title-l-size:  var(--fs-24); --title-l-lh:  var(--lh-36);
+  --title-m-size:  var(--fs-18); --title-m-lh:  var(--lh-28);
+  /* Ширина заголовков: Citymobil Sans VF, ось wdth. 730 = Wide
+     (см. DESIGN_SYSTEM.md, Modal Page node 12315:3482). */
+  --title-wdth: 730;
+}
+
+/* =====================================================================
+   DATEPICKER · Web UI Library, node 6936:110
+   ===================================================================== */
+:root {
+  --datepicker-height: var(--btn-h-s);
+  --datepicker-height-m: var(--btn-h-m);
+  --datepicker-height-l: var(--btn-h-l);
+  --datepicker-width-single-s: 124px;
+  --datepicker-width-range-s: 248px;
+  --datepicker-width-single-m: 124px;
+  --datepicker-width-range-m: 248px;
+  --datepicker-width-single-l: 148px;
+  --datepicker-width-range-l: 296px;
+  --datepicker-radius: var(--btn-radius);
+  --datepicker-border-width: 1px;
+  --datepicker-width-range-m-error: 247px;
+  --datepicker-border: var(--field-line);
+  --datepicker-border-focus: var(--c-green-500);
+  --datepicker-border-focus-width: 2px;
+  --datepicker-border-error: var(--c-red-500);
+  --datepicker-bg: var(--card);
+  --datepicker-disabled-bg: var(--c-gray-150);
+  --datepicker-disabled-fg: var(--icon);
+  --datepicker-placeholder: var(--icon);
+  --datepicker-value: var(--txt);
+  --datepicker-divider: var(--field-line);
+  --datepicker-pad-x: var(--space-3);
+  --datepicker-pad-x-l: var(--space-4);
+  --datepicker-gap: var(--space-2);
+  --datepicker-help-gap: var(--space-2);
+  --datepicker-popup-gap: var(--space-1);
+  --datepicker-popup-edge: var(--space-2);
+  --datepicker-icon: 16px;
+  --datepicker-icon-l: 20px;
+  --datepicker-fs: var(--fs-13);
+  --datepicker-lh: var(--lh-18);
+  --datepicker-help-fs: var(--fs-12);
+  --datepicker-help-lh: var(--lh-16);
+  --datepicker-label-fs: var(--fs-12);
+  --datepicker-label-lh: var(--lh-16);
+}
+
+/* =====================================================================
+   ЦВЕТА · РАДИУСЫ · ОТСТУПЫ · ТЕНИ
+   Единый источник правды для всех макетов и прототипов.
+   Правило: в разметке/стилях использовать ТОЛЬКО var(--…).
+   Hex и px для цветов/радиусов/отступов в макетах не хардкодить.
+
+   ⚠️ ВРЕМЕННО · до экспорта из Figma
+   Значения в этом блоке — ПРИБЛИЗИТЕЛЬНЫЕ (перенесены из старых
+   прототипов, НЕ из Figma Variables). Будут заменены реальными из
+   assets/tokens/figma-tokens.json. Имена var(--…) НЕ меняются —
+   заменяются только значения. План — см. TOKENS_TODO.md.
+   ===================================================================== */
+:root {
+  /* --- Поверхности и текст --- */
+  --bg:         #F5F6FA;  /* фон приложения */
+  --card:       #FFFFFF;  /* поверхность карточки */
+  --surface:    #FFFFFF;  /* алиас card */
+  --txt:        #0D0C24;  /* основной текст */
+  --txt-2:      #717184;  /* вторичный текст */
+  --icon:       #9292A2;  /* иконки, шапки таблиц */
+  --line:       #D7D9E0;  /* границы и разделители */
+  --field-line: #D7D9E0;  /* границы полей ввода */
+
+  /* --- Акценты и статусы --- */
+  --green:     #32D264;  --green-bg:  #EFFBF3;  /* успех */
+  --red:       #F75C50;  --red-bg:    #FFF1F0;  /* ошибка */
+  --purple:    #9D62E8;  --purple-bg: #F4EDFC;  /* ручная проверка / инфо */
+  --orange:    #FF8726;  --orange-bg: #FFF1E6;  /* предупреждение */
+  --gray-bg:   #F5F6FA;                        /* нейтральный бейдж */
+
+  /* --- Радиусы --- */
+  --radius:      16px;  /* карточки */
+  --radius-sm:   8px;   /* мелкие элементы, кнопки-пилюли */
+  --radius-pill: 20px;  /* бейджи / чипы */
+
+  /* --- Раскладка --- */
+  --desktop-content-width: 1440px;
+
+  /* --- Отступы (шаг 4px) --- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px;
+
+  /* --- Тени --- */
+  --shadow-card: 0 1px 2px rgba(13, 12, 36, .06);
+  --shadow-pop:  0 8px 24px rgba(13, 12, 36, .12);
+
+  /* Image modal · Figma nodes 14142:34816, 14173:25795, 14175:26361.
+     Размеры вынесены отдельно, пока локальный экспорт узлов недоступен. */
+  --image-modal-overlay: rgba(13, 12, 36, .72);
+  --image-modal-width: 720px;
+  --image-modal-radius: var(--btn-radius);
+  --image-modal-pad: var(--space-4);
+  --image-modal-gap: var(--space-4);
+  --image-modal-toolbar-h: var(--btn-h-m);
+  --image-modal-preview-bg: var(--gray-bg);
+  --image-modal-preview-h: 480px;
+  --image-modal-control-size: var(--btn-h-s);
+}
+
+/* INPUT · Web-UI-Library, node 6921:4 */
+:root {
+  /* Text area · Web UI Library, node 6933:14 */
+  --textarea-width: 360px;
+  --textarea-editor-width: 382px;
+  --textarea-height: 100px;
+  --textarea-editor-height: 178px;
+  --textarea-pad-y: 10px;
+  --textarea-pad-y-l: 14px;
+  --textarea-label-pad: 5px;
+  --textarea-label-pad-l: 7px;
+  --textarea-toolbar-item: 28px;
+  --textarea-toolbar-radius: 6px;
+}
+
+:root {
+  --input-w: 240px;
+  --input-w-m-left-narrow: 238px;
+  --input-w-l: 290px;
+  --input-h-s: 36px;
+  --input-h-m: 44px;
+  --input-h-l: 52px;
+  --input-radius: 10px;
+  --input-stroke: 1px;
+  --input-stroke-focus: 2px;
+  --input-pad: var(--space-3);
+  --input-pad-l: var(--space-4);
+  --input-gap: var(--space-2);
+  --input-gap-l: var(--space-3);
+  --input-icon: 16px;
+  --input-icon-l: 20px;
+  --input-bg: var(--card);
+  --input-border: var(--field-line);
+  --input-hover: #C5C5CE;
+  --input-focus: var(--c-green-500);
+  --input-error: var(--c-red-500);
+  --input-disabled-bg: var(--c-gray-150);
+  --input-label: var(--icon);
+  --input-value: var(--txt);
+  --input-muted-alt: #9A9CA3;
+  --input-help: var(--txt-2);
+  --input-dummy-border: #D9D9D9;
+  --input-help-tracking-alt: 1px;
+}
+
+/* =====================================================================
+   КНОПКИ · РЕАЛЬНЫЕ ЗНАЧЕНИЯ из Figma-компонента Button
+   Источник: Web-UI-Library, страница «🟢Button» (node 6408:0).
+   Снято с компонента: 3 размера (S=36 / M=44 / L=52), радиус 10,
+   паддинги 20 (S,M) / 24 (L), кегль 13 (S,M) / 15 (L), gap иконок 8.
+   Плюс свойства компонента: iconLeft / iconRight (boolean), labelValue (text).
+   Подпись — Graphik LC Semibold 600. Все цвета — из компонента.
+   ===================================================================== */
+:root {
+  /* Палитра кнопок (примитивы) */
+  --c-green-500: #2FC25D;  /* primary · default */
+  --c-green-600: #00B45D;  /* primary · hover    */
+  --c-green-700: #009E59;  /* primary · active   */
+  --c-red-500:   #F53C2D;  /* destroy · default  */
+  --c-red-600:   #EE2111;  /* destroy · hover    */
+  --c-red-700:   #DC2C1E;  /* destroy · active   */
+  --c-gray-150:  #E0E2EB;  /* disabled / loading · фон */
+
+  /* Геометрия */
+  --btn-radius: 10px;
+  --btn-border-width: 1px;
+  --btn-h-s: 36px;   --btn-h-m: 44px;   --btn-h-l: 52px;
+  --btn-pad-s: 20px; --btn-pad-m: 20px; --btn-pad-l: 24px;
+  --btn-fs-s: var(--fs-13); --btn-fs-m: var(--fs-13); --btn-fs-l: var(--fs-15);
+
+  /* Иконки в кнопке (свойства iconLeft / iconRight из Figma-компонента)
+     зазор иконка ↔ текст — 8px; размер иконки зависит от размера кнопки. */
+  --btn-gap: 8px;
+  --btn-icon-s: 16px; --btn-icon-m: 16px; --btn-icon-l: 20px;
+
+  /* Семантика по типам */
+  --btn-primary-bg:        var(--c-green-500);
+  --btn-primary-bg-hover:  var(--c-green-600);
+  --btn-primary-bg-active: var(--c-green-700);
+  --btn-primary-fg:        var(--card);
+
+  --btn-danger-bg:         var(--c-red-500);
+  --btn-danger-bg-hover:   var(--c-red-600);
+  --btn-danger-bg-active:  var(--c-red-700);
+  --btn-danger-fg:         var(--card);
+
+  --btn-secondary-bg:           var(--card);
+  --btn-secondary-fg:           var(--txt);
+  --btn-secondary-border:       var(--line);
+  --btn-secondary-bg-hover:     var(--txt);
+  --btn-secondary-fg-hover:     var(--card);
+  --btn-secondary-border-hover: var(--txt);
+
+  --btn-disabled-bg: var(--c-gray-150);
+  --btn-disabled-fg: var(--icon);
+  --btn-spinner:     var(--c-green-500);
+  --btn-spinner-size:   14px;  /* дуга ~270°, как в экспорте */
+  --btn-spinner-stroke: 2px;
+}
+
+/* =====================================================================
+   ИКОНОЧНЫЕ КНОПКИ · РЕАЛЬНЫЕ значения из Figma-экспорта «Icon button.zip»
+   Эталоны: assets/components/icon-button/*.svg.
+   Квадратные кнопки-иконки: 3 размера (S=36 / M=44 / L=52), 2 типа
+   (Primary / Secondary), 4 состояния (Default / Hover / Active / Disabled).
+   Цвета, радиус и рамка — общие с .btn (переиспользуем --btn-*).
+   Своё здесь — только размер иконки внутри кнопки (по экспорту 16/16/20).
+   ===================================================================== */
+:root {
+  --icon-btn-icon-s: 16px;
+  --icon-btn-icon-m: 16px;
+  --icon-btn-icon-l: 20px;
+}
+
+/* =====================================================================
+   БЕЙДЖИ · РЕАЛЬНЫЕ значения из Figma-компонента Badge
+   Источник: Web-UI-Library, node 6952:569 («Badge»).
+   Свойство компонента: numbering = No | Yes | grey.
+     No   → зелёная точка 8×8 (без текста);
+     Yes  → зелёная «пилюля» со счётчиком (текст белый);
+     grey → серая «пилюля» со счётчиком (текст тёмный).
+   Геометрия: высота 18, min-width 17, паддинг по X 5, радиус pill,
+   текст Graphik LC Semibold 600, 9 / 18 (по центру).
+   Все цвета — из существующих токенов (совпадают с Figma):
+     #2FC25D = --c-green-500, #FFFFFF = --card,
+     #F5F6FA = --gray-bg,     #0D0C24 = --txt.
+   ===================================================================== */
+:root {
+  --badge-radius: var(--radius-pill);   /* 20px */
+  --badge-h:      18px;                  /* высота «пилюли» */
+  --badge-min-w:  17px;                  /* минимальная ширина (одна цифра) */
+  --badge-pad-x:  5px;                   /* паддинг по горизонтали */
+  --badge-dot:    8px;                   /* диаметр точки (numbering=No) */
+  --badge-fs:     var(--fs-9);           /* кегль счётчика — 9px */
+  --badge-lh:     var(--lh-18);          /* line-height — 18px */
+
+  /* Палитра по вариантам */
+  --badge-bg:      var(--c-green-500);   /* Yes · фон #2FC25D */
+  --badge-fg:      var(--card);          /* Yes · текст #FFFFFF */
+  --badge-grey-bg: var(--gray-bg);       /* grey · фон #F5F6FA */
+  --badge-grey-fg: var(--txt);           /* grey · текст #0D0C24 */
+}
+
+/* Status Badge / Status Indicator · Web UI Library, nodes 13769:6052 / 13769:6659 */
+:root {
+  --status-badge-pad-y: 3px;
+  --status-badge-pad-x: var(--space-3);
+  --status-badge-blue-bg: #E6ECFF;
+  --status-badge-blue-fg: #2C60FF;
+  --status-badge-yellow-bg: rgba(248, 193, 0, .1);
+  --status-badge-yellow-fg: #F8C100;
+  --status-indicator-gap: var(--space-1);
+  --status-indicator-text-gap: 2px;
+}
+
+/* Заголовки — Citymobil Sans VF (только Regular 400), ось wdth 730 (Wide).
+   См. DESIGN_SYSTEM.md и --title-wdth. */
+.title-xl, .t-title-xl { font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-size: 28px; line-height: 40px; font-variation-settings: "wdth" var(--title-wdth), "ital" 0; }
+.title-l,  .t-title-l  { font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-size: 24px; line-height: 36px; font-variation-settings: "wdth" var(--title-wdth), "ital" 0; }
+.title-m,  .t-title-m  { font-family: var(--font-display-vf); font-weight: var(--fw-regular);
+  font-size: 18px; line-height: 28px; font-variation-settings: "wdth" var(--title-wdth), "ital" 0; }
+
+/* Остальное — Graphik LC */
+.subtitle-bold,    .t-subtitle-bold    { font-family: var(--font-main); font-weight: 600; font-size: 15px; line-height: 22px; }
+.subtitle-regular, .t-subtitle-regular { font-family: var(--font-main); font-weight: 400; font-size: 15px; line-height: 22px; }
+.body-bold,        .t-body-bold        { font-family: var(--font-main); font-weight: 600; font-size: 13px; line-height: 18px; }
+.body-regular,     .t-body-regular     { font-family: var(--font-main); font-weight: 400; font-size: 13px; line-height: 18px; }
+.caption-bold,     .t-caption-bold     { font-family: var(--font-main); font-weight: 600; font-size: 12px; line-height: 16px; }
+.caption-regular,  .t-caption-regular  { font-family: var(--font-main); font-weight: 400; font-size: 12px; line-height: 16px; }
+
+/* В макете нет веса жирнее 600 — всё, что в вёрстке было 700/750/800,
+   приводится к Semibold, иначе браузер рисует синтетический жир. */
+.fw-clamp, .t-fw-clamp { font-weight: var(--fw-semibold); }
+
+/* =====================================================================
+   КАЛЕНДАРЬ · РЕАЛЬНЫЕ значения из Figma-компонента Calendar
+   Источник: Web-UI-Library, node 6933:0 («Calendar»).
+   Свойства компонента: Calendar = Single | Double; Type = Date | Period |
+   Month | Year | Weekdays; Menu = No | Yes; Button = No | Yes; Range = No | Yes.
+   Взято из спецификации узла (get_variable_defs + разбор слоёв):
+     • карточка: фон #FFFFFF, радиус 10 (radius/10), тень DropDown;
+     • ячейка дня 32×32, шаг 36 (зазор 4), радиус выбранного 8 (radius/8);
+     • типографика: даты — body-regular 13/18 (400), заголовок — subtitle-bold
+       15/22 (600); месяц тёмный #0D0C24, год — зелёный;
+     • цвета: выбранный #2FC25D + белый, диапазон #F5F6FA, «чужие» дни и иконки
+       #9292A2, выходные #2FC25D, разделители #D7D9E0;
+     • меню слева: ширина 116, пункт 40 выс., active #F5F6FA + 600, обычный #717184;
+     • чекбокс 18×18, радиус 4, обводка #D7D9E0, включённый #2FC25D + белая галочка.
+   Все цвета совпадают с существующими токенами — берём их через var(--…).
+   ===================================================================== */
+:root {
+  /* Геометрия карточки */
+  --cal-radius: 10px;              /* радиус карточки (radius/10) */
+  --cal-pad: 20px;                 /* внутренний отступ панели (20) */
+  --cal-pane-pt: 23px;             /* верх панели до шапки (23) */
+  --cal-pane-pb: 24px;             /* низ панели под сеткой (24) */
+  --cal-head-gap: 11px;            /* зазор шапка → сетка дней (56−45) */
+  --cal-picker-head-gap: 19px;     /* зазор шапка → сетка месяцев (64−45) */
+  --cal-nav: 16px;                 /* размер стрелок-шевронов */
+  --cal-pane-w: 288px;             /* ширина панели дня (288) */
+  --cal-pane-picker-w: 236px;      /* ширина панели месяц/год (236) */
+  --cal-checks-w: 288px;           /* ширина тела «Дни недели» (405−116−1) */
+  --cal-shadow: 0 0 3px 0 rgba(197, 197, 206, .5),
+                1px 12px 16px 0 rgba(13, 12, 36, .1); /* DropDown */
+  --cal-divider: var(--line);      /* разделители #D7D9E0 */
+  --cal-border-w: 1px;             /* толщина линий/разделителей */
+
+  /* Ячейка дня (сетка 7×N) */
+  --cal-cell: 32px;                /* 32×32 */
+  --cal-cell-gap: 4px;             /* зазор между ячейками (шаг 36) */
+  --cal-cell-radius: 8px;          /* радиус выбранного дня (radius/8) */
+
+  /* Ячейка месяца/года (шире: 40×32) */
+  --cal-mcell-w: 40px;
+  --cal-mcell-h: 32px;
+  --cal-years-h: 160px;            /* окно прокрутки списка лет (160) */
+
+  /* Типографика */
+  --cal-fs: var(--fs-13);          /* body-regular 13 */
+  --cal-lh: var(--lh-18);          /* 18 */
+  --cal-head-fs: var(--fs-15);     /* subtitle-bold 15 */
+  --cal-head-lh: var(--lh-22);     /* 22 */
+
+  /* Цвета состояний */
+  --cal-day: var(--txt);                   /* #0D0C24 — текущий месяц */
+  --cal-muted: var(--icon);                /* #9292A2 — дни другого месяца */
+  --cal-weekend: var(--c-green-500);       /* #2FC25D — Сб/Вс */
+  --cal-selected-bg: var(--c-green-500);   /* выбранный день */
+  --cal-selected-fg: var(--card);          /* #FFFFFF */
+  --cal-range-bg: var(--gray-bg);          /* #F5F6FA — полоса диапазона */
+  --cal-range-bleed: var(--cal-cell-gap);  /* «выход» полосы в зазор (inset −12.5%) */
+
+  /* Меню слева (Menu=Yes) */
+  --cal-menu-w: 116px;
+  --cal-menu-item-h: 40px;
+  --cal-menu-item-radius: var(--radius-sm);   /* 8 */
+  --cal-menu-fg: var(--txt-2);                /* #717184 — обычный пункт */
+  --cal-menu-fg-active: var(--txt);           /* #0D0C24 — активный */
+  --cal-menu-bg-active: var(--gray-bg);       /* #F5F6FA */
+
+  /* Чекбокс (Type=Weekdays) */
+  --cal-check: 18px;
+  --cal-check-radius: 4px;         /* radius/4 */
+  --cal-check-bw: 2px;             /* толщина обводки */
+  --cal-check-border: var(--field-line);  /* #D7D9E0 */
+  --cal-check-bg-on: var(--c-green-500);  /* #2FC25D */
+}
+
+/* =====================================================================
+   ЧЕКБОКС · РЕАЛЬНЫЕ значения из Figma-компонента Checkbox
+   Источник: Web-UI-Library, node 6939:41 («Checkbox»).
+   Свойства компонента:
+     Size = M (18) | Mobile (24) | L (коробка 18, текст 15/22);
+     State = Default | Hover | Focus | Disabled;
+     Checked = Yes/No, Indetermined = Yes/No  → checked / indeterminate;
+     content = Empty | Text (+ опция description).
+   Снято со спецификации узлов + Figma Variables:
+     • коробка M 18×18, радиус 4 (radius/4), обводка 2px;
+       коробка Mobile 24×24, радиус 5, обводка 2px;
+     • unchecked: фон #FFFFFF, обводка #D7D9E0 (default),
+       #C5C5CE (hover), #2FC25D (focus); disabled — фон #E0E2EB + обводка #D7D9E0;
+     • checked / indetermined: фон #2FC25D (default), #00B45D (hover),
+       #009E59 (focus); disabled — фон #E0E2EB + глиф #9292A2;
+     • глифы (галочка / горизонтальная «черта») — белые (#FFFFFF);
+     • текст: body-regular 13/18 (M), subtitle-regular 15/22 (L);
+       описание — caption-regular 12/16 (M) / body-regular 13/18 (L);
+       цвет #0D0C24 / #717184; зазор коробка↔текст 8, между строками 2.
+   Все цвета совпадают с существующими токенами — берём через var(--…).
+   ===================================================================== */
+:root {
+  /* --- Геометрия --- */
+  --checkbox-size: 18px;                /* M · коробка 18×18 */
+  --checkbox-size-mobile: 24px;         /* Mobile · коробка 24×24 */
+  --checkbox-radius: 4px;               /* radius/4 */
+  --checkbox-radius-mobile: 5px;
+  --checkbox-border-width: 2px;
+  --checkbox-gap: var(--space-2);       /* 8 — коробка ↔ текст */
+  --checkbox-text-gap: 2px;             /* 2 — заголовок ↔ описание */
+
+  /* --- Обводки / фоны состояний --- */
+  --checkbox-bg: var(--card);                     /* #FFFFFF — unchecked */
+  --checkbox-bg-focus: transparent;               /* focus unchecked — прозрачный */
+  --checkbox-border: var(--field-line);           /* #D7D9E0 — default */
+  --checkbox-border-hover: #C5C5CE;               /* Border/inputBorderHover */
+  --checkbox-border-focus: var(--c-green-500);    /* #2FC25D — inputBorderActive */
+  --checkbox-bg-checked: var(--c-green-500);      /* #2FC25D */
+  --checkbox-bg-checked-hover: var(--c-green-600);/* #00B45D */
+  --checkbox-bg-checked-focus: var(--c-green-700);/* #009E59 */
+  --checkbox-fg-checked: var(--card);             /* #FFFFFF — галочка/черта */
+  --checkbox-bg-disabled: var(--c-gray-150);      /* #E0E2EB */
+  --checkbox-border-disabled: var(--field-line);  /* #D7D9E0 */
+  --checkbox-fg-disabled: var(--icon);            /* #9292A2 */
+
+  /* --- «Черта» (Indetermined) --- */
+  --checkbox-dash-w: 9px;               /* M: 9 × 2.25 */
+  --checkbox-dash-w-mobile: 16px;       /* Mobile: 16 × 2.25 */
+  --checkbox-dash-h: 2.25px;
+  --checkbox-dash-radius: 0;
+
+  /* --- Текст --- */
+  --checkbox-label-fs: var(--fs-13);    /* M — body-regular 13 */
+  --checkbox-label-lh: var(--lh-18);    /* 18 */
+  --checkbox-label-fs-l: var(--fs-15);  /* L — subtitle-regular 15 */
+  --checkbox-label-lh-l: var(--lh-22);  /* 22 */
+  --checkbox-desc-fs: var(--fs-12);     /* M — caption-regular 12 */
+  --checkbox-desc-lh: var(--lh-16);     /* 16 */
+}
+
+/* =====================================================================
+   RADIOBUTTON · Web UI Library, node 6450:5855
+   Size = M | L | Mobile; State = Default | Hover | Active | Disadled;
+   Checked = No | Yes; Content = Empty | text; Description — optional.
+   ===================================================================== */
+:root {
+  --radio-size: 18px;
+  --radio-size-mobile: 24px;
+  --radio-border-width: 2px;
+  --radio-gap: var(--space-2);
+  --radio-text-gap: 2px;
+  --radio-dot-size: 8px;
+  --radio-dot-size-mobile: 12px;
+  --radio-checked-border-width: 5px;
+  --radio-checked-border-width-mobile: 6px;
+  --radio-radius: var(--radius-pill);
+  --radio-bg: var(--card);
+  --radio-border: var(--field-line);
+  --radio-border-hover: #C5C5CE;
+  --radio-border-focus: var(--c-green-500);
+  --radio-checked: var(--c-green-500);
+  --radio-checked-hover: var(--c-green-600);
+  --radio-checked-active: var(--c-green-700);
+  --radio-disabled-bg: var(--c-gray-150);
+  --radio-disabled-border: var(--field-line);
+  --radio-disabled-dot: var(--icon);
+  --radio-label-fs: var(--fs-13);
+  --radio-label-lh: var(--lh-18);
+  --radio-label-fs-l: var(--fs-15);
+  --radio-label-lh-l: var(--lh-22);
+  --radio-desc-fs: var(--fs-12);
+  --radio-desc-lh: var(--lh-16);
+  --radio-desc-fs-l: var(--fs-13);
+  --radio-desc-lh-l: var(--lh-18);
+}
+
+/* =====================================================================
+   FILE ATTACH · Web UI Library, node 10876:7809
+   В Figma подтверждены варианты S/M/L и Default/File/Multi File.
+   Геометрия ниже повторяет доступные размеры экземпляров; цвета и радиусы
+   используют существующие семантические токены до экспорта точных Variables.
+   ===================================================================== */
+:root {
+  --file-attach-width: 475px;
+  --file-attach-height-s: 62px;
+  --file-attach-height-m: 70px;
+  --file-attach-height-l: 78px;
+  --file-attach-multi-height-s: 158px;
+  --file-attach-multi-height-m: 182px;
+  --file-attach-multi-height-l: 206px;
+  --file-attach-gap: var(--space-2);
+  --file-attach-pad-x: var(--space-4);
+  --file-attach-pad-y: var(--space-3);
+  --file-attach-radius: var(--btn-radius);
+  --file-attach-border: var(--line);
+  --file-attach-bg: var(--card);
+  --file-attach-drop-bg: var(--gray-bg);
+  --file-attach-error: var(--red);
+  --file-attach-file-gap: var(--space-2);
+  --file-attach-control-gap: var(--space-3);
+  --file-attach-multi-width-s: 392px;
+  --file-attach-multi-width-m: 400px;
+  --file-attach-multi-width-l: 452px;
+  --file-attach-preview-radius: 6px;
+  --file-attach-preview-m: 40px;
+  --file-attach-drop-border: 1.2px;
+}
+
+/* Loader · Web UI Library, node 6952:589 */
+:root {
+  --loader-size-s: 16px;
+  --loader-size-l: 32px;
+}
+
+/* Toast · Web UI Library, node 6942:3618 */
+:root {
+  --toast-radius: var(--btn-radius);
+  --toast-width: 387px;
+  --toast-width-action: 373px;
+  --toast-pad-x: 20px;
+  --toast-pad-y: 16px;
+  --toast-gap: 20px;
+  --toast-icon: 24px;
+  --toast-close: 16px;
+  --toast-divider: var(--line);
+  --toast-success-bg: var(--txt);
+  --toast-error-bg: var(--c-red-500);
+  --toast-fg: var(--card);
+  --toast-action-success: var(--icon);
+  --toast-action-error: #F9CDC9;
+  --toast-shadow: 0 8px 8px rgba(12, 12, 12, .1);
+}
+
+/* Modal Page · Web UI Library, node 12315:3482 */
+:root {
+  --modal-page-width-s: 480px;
+  --modal-page-width-m: 600px;
+  --modal-page-width-l: 900px;
+  --modal-page-height-s: 176px;
+  --modal-page-height-m: 208px;
+  --modal-page-height-l: 220px;
+  --modal-page-promo-height-s: 342px;
+  --modal-page-promo-height-m: 374px;
+  --modal-page-promo-height-l: 386px;
+  --modal-page-radius: 20px;
+  --modal-page-title-width: 730;
+  --modal-page-close-offset: 20px;
+  --modal-page-image-width: 164px;
+  --modal-page-image-height: 142px;
+  --modal-page-promo-bg: #8526FF;
+  --modal-page-content-pad-y: 84px;
+  --modal-page-pad-s: var(--space-6);
+  --modal-page-pad: 48px;
+  --modal-page-gap: 32px;
+  --modal-page-input-h: var(--input-h-l);
+  --modal-page-content-h: 100px;
+  --modal-page-overlay: rgba(13, 12, 36, .24);
+  --modal-page-content-bg: var(--gray-bg);
+  --modal-page-content-border: var(--line);
+}
+
+/* Dropdown · Web UI Library, node 6913:1281 */
+:root {
+  --dropdown-width: 290px; --dropdown-pad: var(--space-3);
+  --dropdown-radius: var(--btn-radius); --dropdown-cell-radius: var(--radius-sm);
+  --dropdown-cell-pad-y: 11px; --dropdown-gap: var(--space-1);
+  --dropdown-tail-size: 12px; --dropdown-tail-offset: var(--space-5);
+  --dropdown-shadow: var(--cal-shadow);
+}
+
+/* Tooltip · Web UI Library, node 6952:181 */
+:root {
+  --tooltip-bg: var(--txt);
+  --tooltip-fg: var(--card);
+  --tooltip-radius: var(--radius-sm);
+  --tooltip-pad-y: var(--space-2);
+  --tooltip-pad-x: var(--space-3);
+  --tooltip-gap: var(--space-1);
+  --tooltip-max-width: 240px;
+  --tooltip-shadow: var(--shadow-pop);
+  --tooltip-tail-size: 12px;
+}
+
+/* Tag select · Web UI Library, node 11338:9141 */
+:root {
+  --tag-select-width: 384px;
+  --tag-select-h-s: var(--input-h-s);
+  --tag-select-h-m: var(--input-h-m);
+  --tag-select-h-l: var(--input-h-l);
+  --tag-select-pad: var(--input-pad);
+  --tag-select-pad-l: var(--input-pad-l);
+  --tag-select-radius: var(--input-radius);
+  --tag-select-chip-radius: 6px;
+  --tag-select-chip-h: 18px;
+  --tag-select-chip-h-s: 22px;
+  --tag-select-label-gap-l: 2px;
+  --tag-select-help-width: 290px;
+  --tag-select-ref-bg: #F0F0F0;
+}
+
+/* GroupButton · Web UI Library, node 12725:2004 */
+:root {
+  --group-button-radius: var(--btn-radius);
+  --group-button-item-radius: 6px;
+  --group-button-border-width: var(--btn-border-width);
+  --group-button-padding: var(--space-1);
+  --group-button-gap: var(--space-1);
+  --group-button-item-pad-x: var(--space-2);
+  --group-button-item-height-m: var(--btn-h-s);
+  --group-button-item-height-l: var(--btn-h-m);
+  --group-button-bg: var(--card);
+  --group-button-border: var(--line);
+  --group-button-fg: var(--txt-2);
+  --group-button-active-bg: var(--gray-bg);
+  --group-button-active-fg: var(--txt);
+  --group-button-disabled-bg: var(--c-gray-150);
+  --group-button-disabled-fg: var(--icon);
+}
+
+/* Pagination · Web UI Library, node 12902:28890 */
+:root {
+  --pagination-cell: var(--space-6);
+  --pagination-radius: var(--radius-sm);
+  --pagination-gap: var(--space-1);
+  --pagination-pad-x: var(--space-2);
+  --pagination-arrow: var(--space-5);
+  --pagination-bg: var(--card);
+  --pagination-fg: var(--txt-2);
+  --pagination-active-bg: var(--gray-bg);
+  --pagination-active-fg: var(--txt);
+  --pagination-arrow-fg: var(--icon);
+  --pagination-arrow-disabled: var(--c-gray-150);
+}
+
+/* Select · Web UI Library, node 6936:1 */
+:root {
+  --select-width: 260px;
+  --select-width-l: 290px;
+  --select-height-s: var(--btn-h-s);
+  --select-height-m: var(--btn-h-m);
+  --select-height-l: var(--btn-h-l);
+  --select-radius: var(--btn-radius);
+  --select-border: var(--field-line);
+  --select-border-hover: #C5C5CE;
+  --select-border-focus: var(--c-green-500);
+  --select-border-active: var(--c-green-700);
+  --select-border-error: var(--c-red-500);
+  --select-bg: var(--card);
+  --select-disabled-bg: var(--c-gray-150);
+  --select-disabled-fg: var(--icon);
+  --select-fg: var(--txt);
+  --select-muted: var(--icon);
+  --select-pad-s: var(--space-3);
+  --select-pad-m: var(--space-3);
+  --select-pad-l: var(--space-4);
+  --select-icon-s: 16px;
+  --select-icon-l: 20px;
+  --select-stroke: 1px;
+  --select-stroke-focus: 2px;
+  --select-help-gap: var(--space-2);
+  --select-count-bg: var(--c-green-500);
+  --select-count-disabled-bg: var(--icon);
+}
+
+/* Switcher · Web UI Library, node 11838:2173 */
+:root {
+  --switcher-w: 40px;
+  --switcher-h: 20px;
+  --switcher-mobile-w: 48px;
+  --switcher-mobile-h: 24px;
+  --switcher-label-width-m: 177px;
+  --switcher-label-width-l: 197px;
+  --switcher-thumb: 16px;
+  --switcher-inset: 2px;
+  --switcher-radius: 15.5px;
+  --switcher-gap: var(--space-2);
+  --switcher-text-gap: 2px;
+  --switcher-m-label-pad: 1px;
+  --switcher-off: var(--line);
+  --switcher-on: var(--c-green-500);
+  --switcher-hover-off: var(--input-hover);
+  --switcher-hover-on: var(--c-green-600);
+  --switcher-disabled-border: var(--c-gray-150);
+  --switcher-border-width: 1px;
+  --switcher-focus-width: 2px;
+  --switcher-desktop-bleed: 2px;
+  --switcher-mobile-bleed: 1.6px;
+  --switcher-thumb-bleed-x: 4px;
+  --switcher-thumb-bleed-top: 2px;
+  --switcher-thumb-bleed-bottom: 6px;
+}
+
+/* Tabs · Web UI Library, component Tabs */
+:root {
+  --tabs-gap: var(--space-5);
+  --tabs-height: var(--btn-h-m);
+  --tabs-height-mobile: 40px;
+  --tabs-pad-bottom: var(--space-2);
+  --tabs-pad-bottom-mobile: var(--space-2);
+  --tabs-underline: 3px;
+  --tabs-underline-mobile: var(--space-1);
+  --tabs-fg: var(--txt-2);
+  --tabs-active-fg: var(--txt);
+  --tabs-active-border: var(--txt);
+  --tabs-disabled-fg: var(--icon);
+  --tabs-badge-dot: var(--badge-dot);
+  --tabs-badge-dot-mobile: var(--space-3);
+}
+
+/* Side Menu · Jarvis 13763:4038, FMS 13766:1770, поведение 15238:6994 */
+:root {
+  --side-menu-width: 224px;
+  --side-menu-width-compact: 64px;
+  --side-menu-height-jarvis: 1200px;
+  --side-menu-height-fms: 900px;
+  --side-menu-icon: var(--space-5);
+  --side-menu-path-divider-offset: 11px;
+  --side-menu-path-divider-width: 1px;
+  --side-menu-bg: var(--card);
+  --side-menu-fg: var(--txt-2);
+  --side-menu-current: var(--c-green-500);
+  --side-menu-tooltip-tail-width: 6px;
+  --side-menu-tooltip-shadow: 0 8px 16px rgba(12, 12, 12, .1);
+  --side-menu-preview-bg: #F0F0F0;
+  --side-menu-preview-pad: 20px;
+  --side-menu-preview-gap: 47px;
+  --side-menu-preview-width: 375px;
+
+  /* Offline distribution · order details screen */
+  --offline-page-pad: var(--space-5);
+  --offline-sidebar-w: 184px;
+  --offline-content-gap: var(--space-3);
+  --offline-banner-h: 96px;
+  --offline-banner-radius: 48px;
+  --offline-card-radius: var(--radius-sm);
+  --offline-card-pad: var(--space-4);
+  --offline-order-head-h: 48px;
+  --offline-label-w: 184px;
+  --offline-sidebar-icon: 16px;
+  --offline-table-row-h: 36px;
+  --offline-info-row-pad-y: var(--space-3);
+  --offline-banner-bg: #2942e8;
+}
+
+/* Шаблон карточки верификации · Figma 721:23240 */
+:root {
+  --verification-document-image: 80px;
+  --verification-document-status: 12px;
+  --verification-document-height: 208px;
+  --verification-document-height-compact: 190px;
+}
+
+/* =====================================================================
+   FMS · КАРТОЧКИ (Ремонт) · Figma FMS-web, node 17205:235768
+   Экран-шаблон канбан-доски: шапка с фильтрами, колонки статусов и карточки
+   заказов. Геометрия снята с узла; цвета/радиусы берутся из семантики ниже.
+   ===================================================================== */
+:root {
+  /* Доска */
+  --board-column-width: 240px;
+  --board-column-gap: var(--space-4);       /* 16 — между колонками */
+  --board-column-pad: var(--space-2);       /* 8 — внутренний отступ колонки */
+  --board-column-inner-gap: var(--space-2); /* 8 — заголовок ↔ карточки, карточка ↔ карточка */
+  --board-min-height: 642px;                 /* высота зоны колонок в макете */
+
+  /* Заголовок колонки (белая «пилюля») */
+  --board-header-height: 38px;
+  --board-header-radius: var(--radius);      /* 16 */
+  --board-header-pad-y: var(--space-2);      /* 8 */
+  --board-header-gap: var(--space-1);        /* 4 */
+
+  /* Карточка заказа */
+  --board-card-height: 188px;
+  --board-card-radius: var(--radius);        /* 16 */
+  --board-card-pad: var(--space-4);          /* 16 */
+  --board-card-gap: var(--space-2);          /* 8 */
+
+  /* Тег типа ремонта внутри карточки */
+  --board-tag-radius: var(--radius-sm);      /* 8 */
+  --board-tag-pad-y: 2px;
+  --board-tag-pad-x: var(--space-2);         /* 8 */
+  --board-tag-gap: var(--space-1);           /* 4 */
+  --board-tag-blue-bg: var(--status-badge-blue-bg);   /* #E6ECFF */
+  --board-tag-blue-fg: var(--status-badge-blue-fg);   /* #2C60FF */
+  --board-tag-purple-bg: var(--purple-bg);            /* #F4EDFC */
+  --board-tag-purple-fg: var(--purple);               /* #9D62E8 */
+  --board-tag-green-bg: var(--green-bg);              /* #EFFBF3 */
+  --board-tag-green-fg: var(--green);                 /* #32D264 */
+  --board-tag-orange-bg: var(--orange-bg);            /* #FFF1E6 */
+  --board-tag-orange-fg: var(--orange);               /* #FF8726 */
+
+  /* Чип-строка (сложность / SLA / исполнитель) */
+  --board-chip-radius: var(--radius-sm);     /* 8 */
+  --board-chip-bg: var(--gray-bg);           /* #F5F6FA */
+  --board-chip-pad-y: 2px;
+  --board-chip-pad-x: var(--space-2);        /* 8 */
+  --board-negative: var(--c-red-500);        /* #F53C2D — просрочка / не назначен */
+
+  /* Иконочная кнопка «ещё» в фильтрах — в макете радиус 6 */
+  --board-more-radius: 6px;
+}
+
+/* Список автомобилей · FMS-web, Figma 22910:35953 / 22977:187822
+   Шаблон экрана: список авто + правая карточка авто (drawer). */
+:root {
+  --vehicle-content-width: 1144px;
+  --vehicle-drawer-width: 400px;
+  --vehicle-drawer-height: 840px;
+  --vehicle-drawer-shadow: 0 4px 8px rgba(13, 12, 36, .05),
+                           inset 0 0 1px 0 var(--line);
+  --vehicle-car-image-w: 131px;
+  --vehicle-car-image-h: 58px;
+  --vehicle-lock-size: 18px;
+  --vehicle-lock-offset-top: -7px;
+  --vehicle-lock-offset-inline: 2px;
+  --vehicle-status-width: 129px;
+  --vehicle-col-time: 102px;
+  --vehicle-col-city: 114px;
+  --vehicle-col-fuel: 130px;
+  --vehicle-col-akb: 80px;
+  --vehicle-col-mileage: 80px;
+  --vehicle-gap-2: 2px;
+  --vehicle-gap-10: 10px;
+  --vehicle-card-head-h: 28px;
+  --vehicle-card-row-h: 42px;
+  --vehicle-close-size: 24px;
+  --vehicle-icon-sm: 16px;
+  --vehicle-icon-md: 20px;
+  --vehicle-icon-lg: 24px;
+  --vehicle-focus-width: 2px;
+  --vehicle-focus-offset: 2px;
+  --vehicle-focus-radius: 4px;
+}
+
+/* Карточка ремонта · FMS-web, Figma 18886:38717
+   Экран-шаблон: карточка ремонта авто + три сводных виджета + «Об автомобиле»
+   + «Дополнительная информация» с вкладками и таблицей задач. */
+:root {
+  --repair-content-width: 1144px;
+
+  /* Тег статуса в шапке «ДТП (ОУУ)» */
+  --repair-tag-pad-y: 2px;
+  --repair-tag-pad-x: var(--space-2);      /* 8 */
+  --repair-tag-radius: var(--radius-sm);   /* 8 */
+
+  /* Сводные виджеты */
+  --repair-widget-terms-w: 410px;
+  --repair-widget-events-w: 180px;
+
+  /* «Об автомобиле» */
+  --repair-about-gap: var(--space-5);      /* 24 — заголовок ↔ сетка */
+  --repair-about-col-gap: 64px;            /* 64 — зазор между колонками */
+  --repair-about-row-gap: var(--space-4);  /* 16 — строки */
+
+  /* Таблица задач */
+  --repair-table-gap: 56px;                /* 56 — зазор между колонками */
+  --repair-col-type: 120px;
+  --repair-col-issues: 100px;
+  --repair-col-executor: 134px;
+  --repair-col-created: 110px;
+  --repair-col-started: 100px;
+  --repair-table-row-h: 72px;
+}
+
+/* Правила ТО · FMS-web, Каталог → Правила ТО
+   Экран-шаблон: регламент проведения ТО по моделям авто — фильтр по модели,
+   таблица (модель / интервал по пробегу / интервал по времени / за сколько км
+   выставить задачу) и построчное редактирование. */
+:root {
+  /* Колонки таблицы (порядок: модель → пробег → запас км → дни → действия) */
+  --to-col-model: 250px;
+  --to-col-mileage: 165px;
+  --to-col-lead: 230px;
+  --to-col-days: 175px;
+  --to-col-actions: 88px;
+
+  /* Ячейки и поля */
+  --to-cell-gap: var(--space-4);        /* 16 — гориз. отступ между колонками */
+  --to-row-pad-y: var(--space-4);       /* 16 — верт. отступ ячейки */
+  --to-edit-width: 140px;               /* единая ширина поля ввода в режиме редактирования */
+  --to-actions-gap: var(--space-1);     /* 4 — зазор между иконочными кнопками */
+  --to-focus-offset: var(--space-1);    /* 4 — отступ фокус-ринга */
+
+  /* Фильтр по модели */
+  --to-filter-select-w: var(--select-width); /* 260 — размер S */
+}

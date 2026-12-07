@@ -1,0 +1,297 @@
+/* Правила ТО · FMS (Каталог → Правила ТО)
+   Экран-шаблон на токенах и компонентах дизайн-системы:
+   Side Menu (FMS), GroupButton, Select, Button / Icon button, ds-input,
+   таблица на токенах и Pagination. Все цвета, радиусы, отступы, шрифты —
+   через var(--…) из assets/tokens/tokens.css. */
+
+.to-page *,
+.to-page *::before,
+.to-page *::after { box-sizing: border-box; }
+
+.to-page {
+  margin: 0;
+  background: var(--bg);
+  color: var(--txt);
+  font: var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main);
+}
+.to-page :is(h1, p) { margin: 0; }
+
+/* ===== Каркас 1440px: меню 224 + зазор 24 + контент 1144 ===== */
+.to-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-5);
+  max-inline-size: var(--desktop-content-width);
+  margin-inline: auto;
+  padding: var(--space-5);
+}
+.to-layout > .side-menu {
+  position: sticky;
+  inset-block-start: var(--space-5);
+  flex: none;
+  block-size: calc(100dvh - 2 * var(--space-5));
+}
+.to-layout .side-menu__panel { min-block-size: 0; }
+.to-layout .side-menu__list { overflow: auto; scrollbar-width: thin; }
+.to-layout .side-menu__brand,
+.to-layout .side-menu__fold,
+.to-layout .side-menu__user { flex: none; }
+
+/* Колонка контента: шапка и два отдельных блока-карточки друг под другом */
+.to-main {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ===== Карточка контента (шапка и блоки): белая поверхность без тени и обводки ===== */
+.to-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Шапка: заголовок + переключатель разделов каталога */
+.to-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+.to-head .title-l { margin: 0; }
+
+/* Заголовок блока-карточки (интервалы по моделям) */
+.to-block-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.to-block-title { margin: 0; }
+
+/* ===== Фильтр по модели ===== */
+.to-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.to-filters .select {
+  position: relative;
+  inline-size: var(--to-filter-select-w);
+  max-inline-size: 100%;
+}
+.to-filters .select.is-open .select__control {
+  border-color: var(--select-border-focus);
+  border-width: var(--select-stroke-focus);
+}
+/* Размер S: при выбранном значении прячем placeholder */
+.to-filters .select.is-filled .select__placeholder { display: none; }
+
+/* ===== Таблица ===== */
+.to-table-scroll { overflow-x: auto; }
+
+.to-table {
+  border-collapse: collapse;
+  inline-size: 100%;
+  table-layout: fixed;
+}
+.to-table th:nth-child(1) { width: var(--to-col-model); }
+.to-table th:nth-child(2) { width: var(--to-col-mileage); }
+.to-table th:nth-child(3) { width: var(--to-col-lead); }
+.to-table th:nth-child(4) { width: var(--to-col-days); }
+.to-table th:nth-child(5) { width: var(--to-col-actions); }
+
+.to-table :is(th, td) {
+  text-align: start;
+  padding-inline: 0;
+  border-block-end: var(--btn-border-width) solid var(--line);
+}
+.to-table :is(th, td):not(:last-child) { padding-inline-end: var(--to-cell-gap); }
+
+.to-table thead th {
+  color: var(--txt-2);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-16);
+  white-space: normal;
+  padding-block-end: var(--btn-pad-m);
+}
+.to-table tbody td {
+  color: var(--txt);
+  padding-block: var(--to-row-pad-y);
+  vertical-align: middle;
+}
+.to-table tbody tr:hover { background: var(--gray-bg); }
+.to-table tbody tr.is-editing { background: var(--gray-bg); }
+
+.to-cell--model { overflow-wrap: anywhere; }
+.to-cell--num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.to-cell--actions { text-align: end; }
+/* Прижимаем иконочные кнопки к правому краю колонки действий.
+   Селектор специфичнее, чем `.to-table :is(th, td) { text-align: start }`. */
+.to-table th.to-cell--actions,
+.to-table td.to-cell--actions { text-align: end; }
+.to-actions-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--to-actions-gap);
+}
+
+/* Поле ввода внутри ячейки в режиме редактирования.
+   Единая ширина для всех числовых колонок — из токена --to-edit-width.
+   Строка help-текста зарезервирована всегда, поэтому ошибка не сдвигает
+   поле по вертикали и все элементы строки остаются на одной линии. */
+.to-table .to-edit-field { position: relative; inline-size: var(--to-edit-width); max-inline-size: 100%; }
+/* Help-текст ошибки — вне потока: не влияет на высоту поля, поэтому рамки полей
+   и кнопки действий остаются на одной линии и по центру строки. */
+.to-table .to-edit-field .ds-input__help {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  margin: 0;
+}
+/* Вертикальные отступы строки — ровно 16px сверху и снизу, содержимое по центру.
+   Абсолютный help-текст размещается в нижнем отступе и не увеличивает строку. */
+.to-table tbody tr.is-editing td {
+  vertical-align: middle;
+  padding-block: var(--to-row-pad-y);
+}
+
+/* Глиф иконочных кнопок — SVG из assets/icons через mask + currentColor */
+.to-ic {
+  display: block;
+  inline-size: var(--icon-btn-icon-s);
+  block-size: var(--icon-btn-icon-s);
+  background: currentColor; /* маска (mask) задаётся inline в rules-to.js — пути от корня документа */
+}
+.to-page .icon-btn:focus-visible {
+  outline: var(--checkbox-border-width) solid var(--c-green-500);
+  outline-offset: var(--to-focus-offset);
+}
+
+/* ===== Пустое состояние ===== */
+.to-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  text-align: center;
+  border-block-start: var(--btn-border-width) solid var(--line);
+}
+.to-empty[hidden] { display: none; }
+.to-muted { color: var(--txt-2); }
+
+/* ===== Пагинация ===== */
+/* Верхняя линия уже рисуется нижней границей последней строки таблицы —
+   отдельную рамку не добавляем, чтобы не было двух линий подряд. */
+.to-pagination {
+  padding-block-start: var(--space-4);
+}
+
+/* Мелкий визуально-скрытый текст для доступности */
+.to-sr {
+  position: absolute;
+  inline-size: var(--input-stroke);
+  block-size: var(--input-stroke);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ===== Toast (компонент ДС) — регион показа ===== */
+.to-toast-region {
+  position: fixed;
+  inset-inline-end: var(--space-5);
+  inset-block-start: var(--space-5);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-inline-size: calc(100vw - 2 * var(--space-5));
+}
+.to-toast-region .toast { max-inline-size: 100%; }
+
+/* ===== Блок 1 · Максимальное кол-во задач (Widget, FMS-web node 23793:68293) =====
+   Сам блок — тоже .to-card (см. выше). Внутренние отступы по Figma: 16 сверху/снизу,
+   24 по бокам (боковые даёт .to-card), шаг между строками 16. */
+.to-limits {
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+}
+.to-limits [hidden] { display: none !important; }
+.to-limits__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.to-limits__title {
+  margin: 0;
+}
+.to-limits__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+}
+/* Ряд городов: равные колонки с вертикальными разделителями между ними
+   (1px, --line), подпись 12/16 вторичная + значение 15/22 600. */
+.to-limits__stats {
+  display: flex;
+  align-items: stretch;
+}
+.to-limits-stat {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--widget-detail-gap);
+  padding-inline: var(--space-4);
+  border-inline-start: var(--btn-border-width) dashed var(--line);
+}
+.to-limits-stat:first-child {
+  border-inline-start: 0;
+  padding-inline-start: 0;
+}
+.to-limits-stat:last-child {
+  padding-inline-end: 0;
+}
+.to-limits-stat__label {
+  color: var(--txt-2);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  overflow-wrap: anywhere;
+}
+.to-limits-stat__value {
+  color: var(--txt);
+  font-size: var(--fs-15);
+  line-height: var(--lh-22);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Строка «Предельное значение перепробега»: отделена пунктиром сверху. */
+.to-limits__limit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--widget-detail-gap);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--btn-border-width) dashed var(--line);
+}
+.to-limits .to-edit-field { inline-size: 100%; max-inline-size: 100%; }
+
+@media (max-width: 1024px) {
+  .to-layout { flex-direction: column; }
+  .to-layout > .side-menu {
+    position: static;
+    block-size: auto;
+  }
+}
