@@ -478,7 +478,7 @@
 
     limitsEl.innerHTML =
       '<div class="to-limits__head">' +
-        '<h2 class="title-m to-limits__title" id="to-limits-title">Максимальное кол-во задач</h2>' +
+        '<h2 class="title-m to-limits__title" id="to-limits-title">Квоты на перегон ТО</h2>' +
         '<button type="button" class="icon-btn icon-btn-secondary icon-btn-s" data-limits-edit aria-label="Редактировать" title="Редактировать"' + (limitsEditing ? ' hidden' : '') + '>' +
           glyphIcon('control/edit.svg') +
         '</button>' +
