@@ -9,11 +9,12 @@
   <link rel="stylesheet" href="assets/tokens/tokens.css">
   <link rel="stylesheet" href="assets/components/components.css">
   <link rel="stylesheet" href="assets/rules-to.css">
-  <!-- side-menu.js рендерит боковое меню; остальную логику (фильтр, таблица,
-       пагинация, редактирование) ведёт rules-to.js.
-       select.js сюда не подключаем: у Side Menu кнопки тоже помечены
-       data-select, и общий селектор [data-select] в компоненте конфликтует. -->
+  <!-- side-menu.js рендерит боковое меню; select.js — ДС-селект (фильтр по модели,
+       поисковый режим); остальную логику (таблица, пагинация, редактирование)
+       ведёт rules-to.js. select.js инициализируется строго по `.select[data-select]`,
+       поэтому пункты Side Menu (у них тоже data-select) не задеты. -->
   <script src="assets/components/side-menu/side-menu.js" defer></script>
+  <script src="assets/components/select.js" defer></script>
   <script src="assets/rules-to.js" defer></script>
 </head>
 <body class="to-page">
@@ -51,15 +52,15 @@
         </header>
 
         <form class="to-filters" id="to-filters" role="search" aria-label="Фильтр по модели авто">
-          <div class="select select--s" data-to-select id="to-model-filter">
-            <button class="select__control" type="button" aria-haspopup="listbox"
-                    aria-controls="to-model-menu" aria-expanded="false">
-              <span class="select__placeholder">Модель авто</span>
-              <span class="select__value"></span>
+          <div class="select select--s select--search" data-select id="to-model-filter">
+            <div class="select__control">
+              <input class="select__input" type="text" role="combobox" aria-autocomplete="list"
+                     aria-controls="to-model-menu" aria-expanded="false"
+                     aria-label="Модель авто" placeholder="Модель авто" autocomplete="off">
               <span class="select__icons">
                 <span class="select__icon select__icon--chevron" aria-hidden="true"></span>
               </span>
-            </button>
+            </div>
             <div class="select__menu dropdown" id="to-model-menu" role="listbox"
                  aria-label="Модель авто" hidden></div>
           </div>

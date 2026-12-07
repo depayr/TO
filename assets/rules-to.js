@@ -40,8 +40,6 @@
   const resetBtn = document.getElementById('to-reset');
   const filterSelect = document.getElementById('to-model-filter');
   const filterMenu = document.getElementById('to-model-menu');
-  const filterControl = filterSelect && filterSelect.querySelector('.select__control');
-  const filterValue = filterSelect && filterSelect.querySelector('.select__value');
   const toastRegion = document.getElementById('to-toast-region');
 
   const numberFmt = new Intl.NumberFormat('ru-RU');
@@ -307,19 +305,21 @@
     if (input) validateField(input, false);
   });
 
-  /* ---------- Фильтр по модели ---------- */
+  /* ---------- Фильтр по модели ----------
+     Взаимодействие (открытие списка, поиск-фильтрация, клавиатура, выбор)
+     реализует ДС-компонент select.js (поисковый режим). Здесь только:
+     заполняем список моделями, слушаем выбор (select:change) и сбрасываем. */
   function buildFilterOptions() {
     if (!filterMenu) return;
     const models = [...new Set(data.map(r => r.model))];
     const options = [ALL_MODELS, ...models];
-    filterMenu.innerHTML = options.map((model, i) =>
-      `<button class="dropdown__item" type="button" role="option" tabindex="-1" aria-selected="${i === 0}">${esc(model)}</button>`
-    ).join('');
-  }
-
-  function setFilterValue(model) {
-    if (filterValue) filterValue.textContent = model;
-    if (filterSelect) filterSelect.classList.toggle('is-filled', model !== ALL_MODELS && model !== '');
+    filterMenu.innerHTML = options.map((model, i) => {
+      const isAll = i === 0;
+      const value = isAll ? '' : model;
+      const pinned = isAll ? ' data-pinned' : '';
+      return `<button class="dropdown__item" type="button" role="option" tabindex="-1"` +
+        ` data-value="${esc(value)}"${pinned} aria-selected="${isAll}">${esc(model)}</button>`;
+    }).join('');
   }
 
   function applyFilter(value) {
@@ -329,66 +329,9 @@
     render();
   }
 
-  function closeFilter(restoreFocus = false) {
-    if (!filterMenu) return;
-    filterMenu.hidden = true;
-    filterSelect && filterSelect.classList.remove('is-open');
-    filterControl && filterControl.setAttribute('aria-expanded', 'false');
-    if (restoreFocus && filterControl) filterControl.focus();
-  }
-
-  function openFilter() {
-    if (!filterMenu) return;
-    filterMenu.hidden = false;
-    filterSelect && filterSelect.classList.add('is-open');
-    filterControl && filterControl.setAttribute('aria-expanded', 'true');
-    const selected = filterMenu.querySelector('[aria-selected="true"]') || filterMenu.querySelector('[role="option"]');
-    selected && selected.focus();
-  }
-
-  if (filterSelect && filterControl && filterMenu) {
-    filterControl.addEventListener('click', () => {
-      if (filterMenu.hidden) openFilter(); else closeFilter();
-    });
-    filterControl.addEventListener('keydown', event => {
-      if (['ArrowDown', 'ArrowUp'].includes(event.key)) {
-        event.preventDefault();
-        openFilter();
-      }
-    });
-    filterMenu.addEventListener('click', event => {
-      const option = event.target.closest('[role="option"]');
-      if (!option) return;
-      filterMenu.querySelectorAll('[role="option"]').forEach(item => {
-        item.setAttribute('aria-selected', String(item === option));
-      });
-      const model = option.textContent.trim();
-      setFilterValue(model);
-      applyFilter(model);
-      closeFilter(true);
-    });
-    filterMenu.addEventListener('keydown', event => {
-      const options = [...filterMenu.querySelectorAll('[role="option"]')];
-      const index = options.indexOf(document.activeElement);
-      let next;
-      if (event.key === 'ArrowDown') next = Math.min(index + 1, options.length - 1);
-      else if (event.key === 'ArrowUp') next = Math.max(index - 1, 0);
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = options.length - 1;
-      else if (event.key === 'Escape') { event.preventDefault(); closeFilter(true); return; }
-      else if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        if (options[index]) options[index].click();
-        return;
-      } else return;
-      event.preventDefault();
-      options[next] && options[next].focus();
-    });
-    filterSelect.addEventListener('focusout', event => {
-      if (!filterSelect.contains(event.relatedTarget)) closeFilter();
-    });
-    document.addEventListener('pointerdown', event => {
-      if (!filterMenu.hidden && !filterSelect.contains(event.target)) closeFilter();
+  if (filterSelect) {
+    filterSelect.addEventListener('select:change', event => {
+      applyFilter(event.detail.value);
     });
   }
 
@@ -396,14 +339,7 @@
     state.filter = '';
     state.page = 1;
     state.editing = null;
-    setFilterValue('');
-    filterSelect && filterSelect.classList.remove('is-filled');
-    if (filterMenu) {
-      filterMenu.querySelectorAll('[role="option"]').forEach((option, i) => {
-        option.setAttribute('aria-selected', String(i === 0));
-      });
-    }
-    closeFilter();
+    if (filterSelect && filterSelect._selectApi) filterSelect._selectApi.reset();
     render();
   }
 

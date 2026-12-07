@@ -431,6 +431,24 @@ dialog.modal-page::backdrop { background:var(--modal-page-overlay); }
 .select__menu.dropdown[hidden] { display:none; }
 .select__menu .dropdown__item[aria-selected="true"] { background:var(--gray-bg); }
 
+/* Searchable select (combobox): редактируемое поле ввода внутри контрола —
+   набор текста фильтрует пункты списка. Включается модификатором `.select--search`
+   (или наличием `.select__input`). Хвост — тот же `.dropdown`. */
+.select--search .select__control { cursor:text; }
+.select--search .select__control:focus-within {
+  border-color:var(--select-border-focus); border-width:var(--select-stroke-focus);
+}
+.select__input {
+  flex:1 1 auto; min-width:0; width:100%; margin:0; padding:0;
+  border:0; background:transparent; color:var(--select-fg);
+  font:inherit; line-height:inherit; text-overflow:ellipsis; outline:none;
+}
+.select__input::placeholder { color:var(--select-muted); opacity:1; }
+.select__input::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+/* Подсветка пункта при навигации стрелками из поля ввода. */
+.dropdown__item.is-active { background:var(--gray-bg); }
+.dropdown__item[hidden] { display:none; }
+
 /* Tag select · выбранные значения, не статусные .tag. */
 .tag-select {
   position:relative; inline-size:var(--tag-select-width); max-inline-size:100%; min-inline-size:0;
