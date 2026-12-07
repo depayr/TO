@@ -318,23 +318,32 @@ dialog.modal-page::backdrop { background:var(--modal-page-overlay); }
   transform: translateX(-50%) translateY(0);
 }
 
-/* Вариант для кнопок у правого края, когда справа нет места: пузырь раскрывается
-   ВЛЕВО от сущности — правый край пузыря совпадает с правым краем кнопки, а
-   хвостик смещён к правой части пузыря (под кнопку). Так подсказка не выходит за
-   карточку/вьюпорт и не обрезается в прокручиваемых контейнерах. */
+/* Вариант для кнопок у правого края, когда справа нет места: подсказка
+   раскрывается СЛЕВА от сущности — по одной линии с кнопкой, по центру по
+   вертикали. Хвостик сидит на правом крае пузыря и смотрит на кнопку. Так
+   пузырь не выходит за карточку/вьюпорт и не перекрывает элементы сверху. */
 .icon-btn-tip--end > .tooltip{
   inset-inline-start: auto;
-  inset-inline-end: 0;
-  transform: translateY(var(--space-1));
+  inset-inline-end: calc(100% + var(--tooltip-gap) + var(--tooltip-tail-size) * 0.7071);
+  inset-block-start: 50%;
+  inset-block-end: auto;
+  transform: translateY(-50%) translateX(var(--space-1));
+  /* Длинный текст (напр. подсказка у заблокированной кнопки) переносим,
+     иначе он вылезает за пузырь из-за nowrap у базового варианта. */
+  white-space: normal;
+  inline-size: max-content;
 }
 .icon-btn-tip--end > .tooltip .tooltip__tail{
   inset-inline-start: auto;
-  inset-inline-end: var(--space-2);
+  inset-inline-end: calc(var(--tooltip-tail-size) / -2);
+  inset-block-start: 50%;
+  inset-block-end: auto;
   margin-inline-start: 0;
+  margin-block-start: calc(var(--tooltip-tail-size) / -2);
 }
 .icon-btn-tip--end:hover > .tooltip,
 .icon-btn-tip--end:focus-within > .tooltip{
-  transform: translateY(0);
+  transform: translateY(-50%) translateX(0);
 }
 
 /* Select · Web UI Library, node 6936:1 */
