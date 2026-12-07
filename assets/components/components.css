@@ -289,6 +289,35 @@ dialog.modal-page::backdrop { background:var(--modal-page-overlay); }
 .tooltip--right .tooltip__tail { inset-inline-start: calc(var(--tooltip-tail-size) / -2); inset-block-start: 50%; margin-block-start: calc(var(--tooltip-tail-size) / -2); }
 .tooltip__content { position: relative; z-index: 1; }
 
+/* Подсказка у иконочной кнопки — по ховеру и клавиатурному фокусу.
+   Обёртка .icon-btn-tip ставится вокруг .icon-btn и содержит .tooltip.
+   Показ/скрытие — на :hover/:focus-within, без JS. */
+.icon-btn-tip{
+  position: relative;
+  display: inline-flex;
+}
+.icon-btn-tip > .tooltip{
+  position: absolute;
+  /* 4px зазор считается от кончика хвостика до кнопки, а не от края пузыря:
+     хвост повёрнут на 45° и выступает ниже пузыря на половину диагонали
+     (tail-size × 0.7071). Поэтому поднимаем пузырь на gap + этот выступ. */
+  inset-block-end: calc(100% + var(--tooltip-gap) + var(--tooltip-tail-size) * 0.7071);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(var(--space-1));
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .12s ease, transform .12s ease, visibility .12s;
+  z-index: 20;
+}
+.icon-btn-tip:hover > .tooltip,
+.icon-btn-tip:focus-within > .tooltip{
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* Select · Web UI Library, node 6936:1 */
 /* TimeSelect */
 .time-select { display:grid; gap:var(--space-2); width:var(--time-select-width); font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main); }

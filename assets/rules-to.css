@@ -143,6 +143,27 @@
   justify-content: flex-end;
   gap: var(--to-actions-gap);
 }
+/* Подсказки у иконочных кнопок действий: прижимаем пузырь к правому краю, чтобы
+   он не выходил за карточку и не обрезался в прокручиваемой таблице. Хвостик
+   смещаем к правой части пузыря — под кнопку. */
+.to-cell--actions .icon-btn-tip > .tooltip.tooltip--top,
+.to-limits__head .icon-btn-tip > .tooltip.tooltip--top {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: translateY(var(--space-1));
+}
+.to-cell--actions .icon-btn-tip > .tooltip.tooltip--top .tooltip__tail,
+.to-limits__head .icon-btn-tip > .tooltip.tooltip--top .tooltip__tail {
+  inset-inline-start: auto;
+  inset-inline-end: var(--space-2);
+  margin-inline-start: 0;
+}
+.to-cell--actions .icon-btn-tip:hover > .tooltip.tooltip--top,
+.to-cell--actions .icon-btn-tip:focus-within > .tooltip.tooltip--top,
+.to-limits__head .icon-btn-tip:hover > .tooltip.tooltip--top,
+.to-limits__head .icon-btn-tip:focus-within > .tooltip.tooltip--top {
+  transform: translateY(0);
+}
 
 /* Поле ввода внутри ячейки в режиме редактирования.
    Единая ширина для всех числовых колонок — из токена --to-edit-width.
@@ -236,12 +257,6 @@
 .to-limits__title {
   margin: 0;
 }
-.to-limits__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  flex: none;
-}
 /* Ряд городов: равные колонки с вертикальными разделителями между ними
    (1px, --line), подпись 12/16 вторичная + значение 15/22 600. */
 .to-limits__stats {
@@ -287,6 +302,12 @@
   border-block-start: var(--btn-border-width) dashed var(--line);
 }
 .to-limits .to-edit-field { inline-size: 100%; max-inline-size: 100%; }
+/* Режим редактирования: лейбл переносится внутрь поля (floating label ДС Input),
+   поэтому колонки делаем чуть плотнее — названия городов должны влезать целиком. */
+.to-limits--editing .to-limits-stat { padding-inline: var(--space-1); }
+.to-limits--editing .to-limits-stat:first-child { padding-inline-start: 0; }
+.to-limits--editing .to-limits-stat:last-child { padding-inline-end: 0; }
+.to-limits--editing .to-edit-field .ds-input__box { padding-inline: var(--space-2); }
 
 @media (max-width: 1024px) {
   .to-layout { flex-direction: column; }

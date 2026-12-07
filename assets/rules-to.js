@@ -74,17 +74,38 @@
     return `<span class="to-ic" style="background:currentColor;-webkit-mask:url('${url}') center / contain no-repeat;mask:url('${url}') center / contain no-repeat" aria-hidden="true"></span>`;
   }
 
+  // Иконочная кнопка с подсказкой по ховеру/фокусу (паттерн ДС `.icon-btn-tip`
+  // + `.tooltip` из components.css). Подсказка показывается без JS, целиком на
+  // токенах `--tooltip-*`. `attrs` — атрибуты самого `<button>` (классы, data-*,
+  // aria-label, disabled), `tip` — текст подсказки, `tipId` — id для aria-describedby.
+  function iconBtnTip(attrs, icon, tip, tipId) {
+    return '<span class="icon-btn-tip">' +
+      '<button type="button" ' + attrs + ' aria-describedby="' + tipId + '">' +
+        glyphIcon(icon) +
+      '</button>' +
+      '<span class="tooltip tooltip--top" role="tooltip" id="' + tipId + '">' +
+        '<span class="tooltip__content">' + esc(tip) + '</span>' +
+        '<span class="tooltip__tail" aria-hidden="true"></span>' +
+      '</span>' +
+    '</span>';
+  }
+
   function rowView(r) {
+    // Пока редактируется блок «Квоты на перегон ТО», построчное
+    // редактирование интервалов недоступно: два режима правки взаимоисключающие.
+    const editTitle = limitsEditing
+      ? 'Сначала завершите редактирование «Квоты на перегон ТО»'
+      : 'Редактировать';
     return `<tr data-id="${r.id}">
       <td class="to-cell--model">${esc(r.model)}</td>
       <td class="to-cell--num">${fmt(r.mileage)}</td>
       <td class="to-cell--num">${fmt(r.lead)}</td>
       <td class="to-cell--num">${fmt(r.days)}</td>
       <td class="to-cell--actions">
-        <button type="button" class="icon-btn icon-btn-secondary icon-btn-s"
-                data-edit="${r.id}" aria-label="Редактировать: ${esc(r.model)}" title="Редактировать">
-          ${glyphIcon('control/edit.svg')}
-        </button>
+        ${iconBtnTip(
+          'class="icon-btn icon-btn-secondary icon-btn-s" data-edit="' + r.id + '" aria-label="Редактировать: ' + esc(r.model) + '"' + (limitsEditing ? ' disabled' : ''),
+          'control/edit.svg', editTitle, 'tip-edit-' + r.id
+        )}
       </td>
     </tr>`;
   }
@@ -112,14 +133,14 @@
       ${editField('days', r)}
       <td class="to-cell--actions">
         <span class="to-actions-wrap">
-          <button type="button" class="icon-btn icon-btn-primary icon-btn-s"
-                  data-save="${r.id}" aria-label="Сохранить" title="Сохранить">
-            ${glyphIcon('general/check.svg')}
-          </button>
-          <button type="button" class="icon-btn icon-btn-secondary icon-btn-s"
-                  data-cancel="${r.id}" aria-label="Отменить" title="Отменить">
-            ${glyphIcon('control/close.svg')}
-          </button>
+          ${iconBtnTip(
+            'class="icon-btn icon-btn-primary icon-btn-s" data-save="' + r.id + '" aria-label="Сохранить"',
+            'general/check.svg', 'Сохранить', 'tip-save-' + r.id
+          )}
+          ${iconBtnTip(
+            'class="icon-btn icon-btn-secondary icon-btn-s" data-cancel="' + r.id + '" aria-label="Отменить"',
+            'control/close.svg', 'Отменить', 'tip-cancel-' + r.id
+          )}
         </span>
       </td>
     </tr>`;
@@ -173,6 +194,19 @@
     if (state.editing != null) {
       const input = tbody.querySelector(`tr[data-id="${state.editing}"] .ds-input__value`);
       if (input) { input.focus(); input.select?.(); }
+    }
+
+    // Синхронизируем карандаш блока лимитов: пока редактируется строка таблицы,
+    // правка «Квоты на перегон ТО» недоступна. Меняем только атрибут и текст
+    // подсказки, чтобы не перерисовывать блок и не терять уже введённые значения.
+    const limitsEditBtn = limitsEl && limitsEl.querySelector('[data-limits-edit]');
+    if (limitsEditBtn) {
+      const busy = state.editing != null;
+      limitsEditBtn.disabled = busy;
+      const tip = limitsEditBtn.parentElement.querySelector('.tooltip__content');
+      if (tip) tip.textContent = busy
+        ? 'Сначала завершите редактирование строки интервалов'
+        : 'Редактировать';
     }
   }
 
@@ -240,7 +274,13 @@
   /* ---------- События таблицы ---------- */
   tbody.addEventListener('click', event => {
     const edit = event.target.closest('[data-edit]');
-    if (edit) { state.editing = Number(edit.dataset.edit); render(); return; }
+    if (edit) {
+      // Пока открыт режим правки лимитов, строки интервалов редактировать нельзя.
+      if (limitsEditing) return;
+      state.editing = Number(edit.dataset.edit);
+      render();
+      return;
+    }
 
     const cancel = event.target.closest('[data-cancel]');
     if (cancel) { state.editing = null; render(); return; }
@@ -440,10 +480,14 @@
   let limitsEditing = false;
 
   function limitInput(f) {
-    return `<div class="ds-input ds-input--s to-edit-field">
+    const id = `limit-${f.key}`;
+    // Лейбл — внутри поля (floating label ДС Input): при заполнении/фокусе
+    // поднимается над значением внутри рамки, как в эталонном компоненте.
+    return `<div class="ds-input to-edit-field">
       <div class="ds-input__box"><div class="ds-input__content">
-        <input class="ds-input__value" type="text" inputmode="numeric" autocomplete="off"
-               value="${limitValues[f.key]}" data-limit="${f.key}" aria-label="${esc(f.label)}">
+        <label class="ds-input__label" for="${id}">${esc(f.label)}</label>
+        <input class="ds-input__value" id="${id}" type="text" inputmode="numeric" autocomplete="off"
+               value="${limitValues[f.key]}" data-limit="${f.key}" placeholder="${esc(f.label)}">
       </div></div>
       <p class="ds-input__help" data-limit-help="${f.key}" hidden></p>
     </div>`;
@@ -451,51 +495,76 @@
 
   function renderLimits() {
     if (!limitsEl) return;
+    // Класс для режима редактирования: лейблы внутри полей требуют чуть
+    // более плотных колонок, чтобы названия городов помещались целиком.
+    limitsEl.classList.toggle('to-limits--editing', limitsEditing);
 
-    const actions = limitsEditing
-      ? '<div class="to-limits__actions">' +
-          '<button type="button" class="btn btn-primary btn-s" data-limits-update>Обновить</button>' +
-          '<button type="button" class="btn btn-secondary btn-s" data-limits-cancel>Отмена</button>' +
-        '</div>'
-      : '';
+    // Кнопки шапки: в просмотре — карандаш, в редактировании — иконки
+    // «Сохранить» (✓) и «Отменить» (✕), как в строке таблицы интервалов.
+    // Карандаш неактивен, пока редактируется строка таблицы интервалов:
+    // два режима правки взаимоисключающие.
+    const limitsBusy = state.editing != null;
+    const headActions = limitsEditing
+      ? '<span class="to-actions-wrap">' +
+          iconBtnTip(
+            'class="icon-btn icon-btn-primary icon-btn-s" data-limits-update aria-label="Сохранить"',
+            'general/check.svg', 'Сохранить', 'tip-limits-save'
+          ) +
+          iconBtnTip(
+            'class="icon-btn icon-btn-secondary icon-btn-s" data-limits-cancel aria-label="Отменить"',
+            'control/close.svg', 'Отменить', 'tip-limits-cancel'
+          ) +
+        '</span>'
+      : iconBtnTip(
+          'class="icon-btn icon-btn-secondary icon-btn-s" data-limits-edit aria-label="Редактировать"' + (limitsBusy ? ' disabled' : ''),
+          'control/edit.svg',
+          limitsBusy ? 'Сначала завершите редактирование строки интервалов' : 'Редактировать',
+          'tip-limits-edit'
+        );
 
     const cities = limitFields.filter(f => f.key !== 'limit');
     const limit = limitFields.find(f => f.key === 'limit');
 
     const stat = f => {
-      const value = limitsEditing
-        ? limitInput(f)
-        : `<span class="to-limits-stat__value">${fmt(limitValues[f.key])}</span>`;
+      // В режиме редактирования лейбл живёт внутри поля, поэтому внешнюю
+      // подпись не дублируем.
+      if (limitsEditing) {
+        return '<div class="to-limits-stat">' + limitInput(f) + '</div>';
+      }
       return '<div class="to-limits-stat">' +
         '<span class="to-limits-stat__label">' + esc(f.label) + '</span>' +
-        value +
+        '<span class="to-limits-stat__value">' + fmt(limitValues[f.key]) + '</span>' +
       '</div>';
     };
 
     const limitValue = limitsEditing
       ? limitInput(limit)
       : `<span class="to-limits-stat__value">${fmt(limitValues[limit.key])} км</span>`;
+    // Внешняя подпись только в режиме просмотра — при редактировании она внутри поля.
+    const limitLabel = limitsEditing
+      ? ''
+      : '<span class="to-limits-stat__label">' + esc(limit.label) + '</span>';
 
     limitsEl.innerHTML =
       '<div class="to-limits__head">' +
         '<h2 class="title-m to-limits__title" id="to-limits-title">Квоты на перегон ТО</h2>' +
-        '<button type="button" class="icon-btn icon-btn-secondary icon-btn-s" data-limits-edit aria-label="Редактировать" title="Редактировать"' + (limitsEditing ? ' hidden' : '') + '>' +
-          glyphIcon('control/edit.svg') +
-        '</button>' +
+        headActions +
       '</div>' +
       '<div class="to-limits__stats">' +
         cities.map(stat).join('') +
       '</div>' +
       '<div class="to-limits__limit">' +
-        '<span class="to-limits-stat__label">' + esc(limit.label) + '</span>' +
+        limitLabel +
         limitValue +
-      '</div>' +
-      actions;
+      '</div>';
   }
 
   function setLimitsEditing(on) {
     limitsEditing = on;
+    // Перерисовываем блок лимитов (поля/текст) и таблицу — чтобы карандаши
+    // интервалов получили/сняли состояние disabled.
     renderLimits();
+    render();
     if (on && limitsEl) {
       const first = limitsEl.querySelector('.ds-input__value');
       if (first) first.focus();
@@ -521,7 +590,12 @@
 
   if (limitsEl) {
     limitsEl.addEventListener('click', event => {
-      if (event.target.closest('[data-limits-edit]')) { setLimitsEditing(true); return; }
+      if (event.target.closest('[data-limits-edit]')) {
+        // Пока редактируется строка интервалов, блок лимитов не редактируем.
+        if (state.editing != null) return;
+        setLimitsEditing(true);
+        return;
+      }
       if (event.target.closest('[data-limits-update]')) { saveLimits(); return; }
       if (event.target.closest('[data-limits-cancel]')) { setLimitsEditing(false); return; }
     });
