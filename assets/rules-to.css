@@ -143,27 +143,8 @@
   justify-content: flex-end;
   gap: var(--to-actions-gap);
 }
-/* Подсказки у иконочных кнопок действий: прижимаем пузырь к правому краю, чтобы
-   он не выходил за карточку и не обрезался в прокручиваемой таблице. Хвостик
-   смещаем к правой части пузыря — под кнопку. */
-.to-cell--actions .icon-btn-tip > .tooltip.tooltip--top,
-.to-limits__head .icon-btn-tip > .tooltip.tooltip--top {
-  inset-inline-start: auto;
-  inset-inline-end: 0;
-  transform: translateY(var(--space-1));
-}
-.to-cell--actions .icon-btn-tip > .tooltip.tooltip--top .tooltip__tail,
-.to-limits__head .icon-btn-tip > .tooltip.tooltip--top .tooltip__tail {
-  inset-inline-start: auto;
-  inset-inline-end: var(--space-2);
-  margin-inline-start: 0;
-}
-.to-cell--actions .icon-btn-tip:hover > .tooltip.tooltip--top,
-.to-cell--actions .icon-btn-tip:focus-within > .tooltip.tooltip--top,
-.to-limits__head .icon-btn-tip:hover > .tooltip.tooltip--top,
-.to-limits__head .icon-btn-tip:focus-within > .tooltip.tooltip--top {
-  transform: translateY(0);
-}
+/* Подсказки у иконочных кнопок действий раскрываются влево (у правого края
+   справа нет места) — это делает модификатор ДС `.icon-btn-tip--end`. */
 
 /* Поле ввода внутри ячейки в режиме редактирования.
    Единая ширина для всех числовых колонок — из токена --to-edit-width.

@@ -318,6 +318,25 @@ dialog.modal-page::backdrop { background:var(--modal-page-overlay); }
   transform: translateX(-50%) translateY(0);
 }
 
+/* Вариант для кнопок у правого края, когда справа нет места: пузырь раскрывается
+   ВЛЕВО от сущности — правый край пузыря совпадает с правым краем кнопки, а
+   хвостик смещён к правой части пузыря (под кнопку). Так подсказка не выходит за
+   карточку/вьюпорт и не обрезается в прокручиваемых контейнерах. */
+.icon-btn-tip--end > .tooltip{
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: translateY(var(--space-1));
+}
+.icon-btn-tip--end > .tooltip .tooltip__tail{
+  inset-inline-start: auto;
+  inset-inline-end: var(--space-2);
+  margin-inline-start: 0;
+}
+.icon-btn-tip--end:hover > .tooltip,
+.icon-btn-tip--end:focus-within > .tooltip{
+  transform: translateY(0);
+}
+
 /* Select · Web UI Library, node 6936:1 */
 /* TimeSelect */
 .time-select { display:grid; gap:var(--space-2); width:var(--time-select-width); font:var(--fw-regular) var(--fs-13)/var(--lh-18) var(--font-main); }

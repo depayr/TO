@@ -79,7 +79,7 @@
   // токенах `--tooltip-*`. `attrs` — атрибуты самого `<button>` (классы, data-*,
   // aria-label, disabled), `tip` — текст подсказки, `tipId` — id для aria-describedby.
   function iconBtnTip(attrs, icon, tip, tipId) {
-    return '<span class="icon-btn-tip">' +
+    return '<span class="icon-btn-tip icon-btn-tip--end">' +
       '<button type="button" ' + attrs + ' aria-describedby="' + tipId + '">' +
         glyphIcon(icon) +
       '</button>' +
